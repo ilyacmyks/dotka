@@ -62,7 +62,12 @@ export default function HeroStage3D({ rigStateRef, screenYRatio }: Props) {
 
     const updateScale = () => {
       if (!heroGroup) return;
-      heroGroup.scale.setScalar(window.innerWidth < 640 ? 0.82 : 1);
+      const w = host.clientWidth || window.innerWidth;
+      const h = host.clientHeight || window.innerHeight;
+      const aspect = w / Math.max(1, h);
+      const portraitFactor = Math.min(1, Math.max(0.66, aspect / 0.68));
+      const shortHeightFactor = h < 520 ? Math.max(0.68, h / 560) : 1;
+      heroGroup.scale.setScalar(Math.min(portraitFactor, shortHeightFactor));
     };
 
     loadAxeRig(Math.min(8, renderer.capabilities.getMaxAnisotropy()))

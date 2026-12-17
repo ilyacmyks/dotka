@@ -211,11 +211,11 @@ export function createDotaWorld(canvas: HTMLCanvasElement, opts: WorldOptions) {
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    vw = window.innerWidth;
-    vh = window.innerHeight;
+    vw = canvas.clientWidth || window.innerWidth;
+    vh = canvas.clientHeight || window.innerHeight;
     canvas.width = Math.round(vw * dpr);
     canvas.height = Math.round(vh * dpr);
-    pxPerMeter = vw < 600 ? 28 : 34;
+    pxPerMeter = vw < 480 ? 24 : vw < 768 ? 28 : 34;
   }
 
   function targetCameraY() {
@@ -369,7 +369,7 @@ export function createDotaWorld(canvas: HTMLCanvasElement, opts: WorldOptions) {
 
     // 3. Carve & render Dota 2 Ancient Seal Bridges down the central chasm!
     const cx = vw / 2;
-    const chasmHalfW = vw < 600 ? 78 : 106;
+    const chasmHalfW = vw < 420 ? Math.round(vw * 0.21) : vw < 640 ? 80 : 106;
     const floorScreenY = worldPxForDepth(depth) - scrollY;
 
     // Darken the already-broken chasm behind Axe so the carved shaft reads crisp and deep
@@ -621,6 +621,7 @@ export function createDotaWorld(canvas: HTMLCanvasElement, opts: WorldOptions) {
 
   function drawLandmarksAndRuler(heroFloorScreenY: number) {
     const narrow = vw < 760;
+    const veryShort = vh < 500;
     const minDepthVis = Math.max(0, (scrollY - surfaceWorldPx) / pxPerMeter - 4);
     const maxDepthVis = (scrollY + vh - surfaceWorldPx) / pxPerMeter + 8;
 
@@ -637,7 +638,7 @@ export function createDotaWorld(canvas: HTMLCanvasElement, opts: WorldOptions) {
 
     marks.forEach((lm, idx) => {
       if (lm.depth < minDepthVis || lm.depth > maxDepthVis) return;
-      if (narrow && !lm.major) return;
+      if (veryShort || (narrow && !lm.major)) return;
       const sy = Math.round(worldPxForDepth(lm.depth) - scrollY - 14);
       if (sy < 110 || sy > vh - floorInset - 36) return;
       const coord = `-${lm.depth} м`;
@@ -937,6 +938,8 @@ export function createDotaWorld(canvas: HTMLCanvasElement, opts: WorldOptions) {
     render(now, dt);
   }
 
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
   window.addEventListener("resize", resize);
   resize();
   raf = requestAnimationFrame(loop);
@@ -1030,6 +1033,7 @@ export function createDotaWorld(canvas: HTMLCanvasElement, opts: WorldOptions) {
     destroy() {
       alive = false;
       cancelAnimationFrame(raf);
+      ro.disconnect();
       window.removeEventListener("resize", resize);
     },
   };

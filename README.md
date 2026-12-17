@@ -1,90 +1,22 @@
-# Безодня Древніх — Вікторина Dota 2
+# Безодня Древніх
 
-Ukrainian Dota 2 fan quiz game. Descend into the Ancient Abyss by naming heroes, abilities, and items. Each correct answer drives Axe's battleaxe deeper — rare answers dig deeper!
+An unofficial Ukrainian Dota 2 fan quiz. Each run draws ten questions from a twenty-question bank. Correct answers add 25 metres, misses allow a retry without showing the solution, and skipped questions do not change depth.
 
-## Live Demo
+## References and direction
 
-[https://ilyacmyks.github.io/dotka/](https://ilyacmyks.github.io/dotka/)
+- [I Tried The Minecraft Krillion](https://www.youtube.com/watch?v=kD3hoWCOg9E) (JettismToo) was the closest named reference found. Its listing and thumbnail were accessible; the underlying game and video playback could not be inspected. The answer-to-descent rule comes from the project brief.
+- [Valve’s Dota 2 Reborn dashboard](https://www.dota2.com/reborn/part1) is the main menu reference. The upper navigation, restrained HUD, high-contrast action button and a separate hero showcase were adapted to fit a quiz rather than copied from the client.
+- [Valve’s Gamescom trailer](https://www.youtube.com/watch?v=-cSFPIwMEq4) is linked from the cinema. The playable demonstration clips are the short ability previews from Valve’s [Axe](https://www.dota2.com/hero/axe), [Pudge](https://www.dota2.com/hero/pudge), and [Invoker](https://www.dota2.com/hero/invoker) pages. Valve’s [hero data](https://www.dota2.com/datafeed/herodata?language=english&hero_id=2) was used to verify ability and hero names.
+- [Progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) guided the decision to keep instructions, clips, and model inspection out of the main answering flow.
 
-## Features
+## Asset credits
 
-- **7 questions per run** — drawn from 36+ categories, no repeats until exhausted
-- **Rarity-based depth** — Common (+6-7m) to Arcana (+30m with Counter Helix effect)
-- **3D Axe character** — Full Three.js rig with Counter Helix & Culling Blade animations
-- **Endless abyss** — Procedural 2D canvas world with Radiant/Dire sanctums, relics, landmarks
-- **Dota 2 Panorama UI** — Authentic top bar, HUD, inventory slots, HP timer, dialogs
-- **Multilingual input** — UA / EN / RU with fuzzy phonetic matching
-- **Sound design** — Web Audio API synthesized cues + ambient track
-- **Persistent progress** — LocalStorage saves best depth and seen questions
+- The Dota 2 wordmark, symbol, Axe hero animation, and demonstration footage are from Valve’s public Dota 2 site and CDN. The interactive mesh and textures are from Valve’s [Axe Workshop files](https://www.dota2.com/workshop/requirements/axe).
+- The volcanic backdrop was generated for this project. The ambient track and synthesized cues are original; they are not Valve’s soundtrack. Inter and Oswald are self-hosted with their SIL Open Font License texts in `public/fonts`.
+- This project is not affiliated with Valve. The public availability of an asset is not a license to redistribute it; review permissions before public distribution.
 
-## Tech Stack
+## Build and checks
 
-- React 19 + TypeScript + Vite
-- Three.js (3D character)
-- Canvas 2D (world rendering)
-- Tailwind CSS v4
-- pnpm
-
-## Development
-
-```bash
-# Install dependencies
-pnpm install
-
-# Start dev server
-pnpm dev
-
-# Build for production
-pnpm build
-
-# Preview production build
-pnpm preview
-
-# Run tests
-pnpm test
-
-# Type check
-pnpm exec tsc --noEmit
-```
-
-## Deploy to GitHub Pages
-
-The site auto-deploys on push to `main` via GitHub Actions. Or manually:
-
-```bash
-pnpm deploy
-```
-
-## Project Structure
-
-```
-src/
-├── App.tsx          # Main app component
-├── main.tsx         # Entry point
-├── index.css        # Styles (Tailwind + custom)
-├── axeRig.ts        # Three.js Axe rig (FBX + textures)
-├── HeroStage3D.tsx  # 3D character renderer
-├── world.ts         # 2D canvas abyss world
-├── quiz.ts          # Quiz logic & answer matching
-├── quizCatalog.ts   # 36+ verified questions
-├── sound.ts         # Web Audio synthesis
-├── Icons.tsx        # SVG icon components
-└── vite-env.d.ts    # Vite types
-
-public/
-├── fonts/           # Cormorant SC, Fira Sans (OFL)
-├── icons/           # Hero, ability, item icons
-└── media/           # 3D model, textures, videos, audio
-```
-
-## Asset Credits
-
-- Dota 2 wordmark, symbol, Axe animation, ability clips — Valve (public Dota 2 site/CDN)
-- Axe Workshop model & textures — Valve
-- Fonts: Cormorant SC (OFL), Fira Sans (OFL), Inter (OFL), Oswald (OFL)
-- Volcanic backdrop, ambient track, synthesized cues — original
-- Not affiliated with Valve. Review permissions before public distribution.
-
-## License
-
-MIT — code only. Assets belong to their respective owners.
+- `pnpm build`
+- `pnpm exec tsc --noEmit`
+- `node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/quiz.test.ts`

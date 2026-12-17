@@ -77,12 +77,33 @@ test("boots, items, heroes, and ultimates recognize short forms, EN/UA/RU slang,
   }
 
   // Ogre Magi is Strength in current Dota 2, not Intelligence!
-  assert.ok(matchesAnswer("Ogre Magi", questions.find((q) => q.id === "str-hero")!));
-  assert.equal(matchesAnswer("Ogre Magi", questions.find((q) => q.id === "int-hero")!), false);
+  assert.ok(
+    matchesAnswer(
+      "Ogre Magi",
+      questions.find((q) => q.id === "str-hero")!,
+    ),
+  );
+  assert.equal(
+    matchesAnswer(
+      "Ogre Magi",
+      questions.find((q) => q.id === "int-hero")!,
+    ),
+    false,
+  );
 
   // Windranger & Enigma are Universal in current Dota 2!
-  assert.ok(matchesAnswer("ВРка", questions.find((q) => q.id === "uni-hero")!));
-  assert.ok(matchesAnswer("Енігма", questions.find((q) => q.id === "uni-hero")!));
+  assert.ok(
+    matchesAnswer(
+      "ВРка",
+      questions.find((q) => q.id === "uni-hero")!,
+    ),
+  );
+  assert.ok(
+    matchesAnswer(
+      "Енігма",
+      questions.find((q) => q.id === "uni-hero")!,
+    ),
+  );
 
   // Shop items recognize all modern & classic items + translit
   const shop = questions.find((q) => q.id === "shop-item")!;

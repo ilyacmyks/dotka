@@ -90,9 +90,32 @@ export default function App() {
   const [timeLeft, setTimeLeft] = useState(promptSeconds);
   const [panel, setPanel] = useState<ModalPanel>(null);
   const [clip, setClip] = useState<number | null>(null);
+  const [kbdOpen, setKbdOpen] = useState(false);
+  const appShellRef = useRef<HTMLDivElement>(null);
 
   const effectiveSound = sound && volume > 0;
   soundRef.current = effectiveSound;
+
+  // Track mobile virtual keyboard via visualViewport so input & Axe stay cleanly visible on phones!
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const syncViewport = () => {
+      const el = appShellRef.current;
+      if (!el) return;
+      el.style.setProperty("--vvh", `${Math.round(vv.height)}px`);
+      el.style.setProperty("--vv-top", `${Math.round(vv.offsetTop)}px`);
+      const isTouch = matchMedia("(pointer: coarse)").matches;
+      setKbdOpen(isTouch && vv.height < window.innerHeight * 0.78);
+    };
+    syncViewport();
+    vv.addEventListener("resize", syncViewport);
+    vv.addEventListener("scroll", syncViewport);
+    return () => {
+      vv.removeEventListener("resize", syncViewport);
+      vv.removeEventListener("scroll", syncViewport);
+    };
+  }, []);
 
   useEffect(() => {
     setMasterVolume(effectiveSound ? volume : 0);
@@ -442,7 +465,7 @@ export default function App() {
   const volumePercent = effectiveSound ? Math.round(volume * 100) : 0;
 
   return (
-    <div className="dota-mine-app">
+    <div ref={appShellRef} className={`dota-mine-app ${kbdOpen ? "is-kbd-open" : ""}`}>
       <canvas ref={canvasRef} className="world-canvas" aria-hidden="true" />
 
       {/* Fullscreen transparent 3D Axe — always fully visible dead-center at 50% X, 50% Y */}
@@ -484,7 +507,8 @@ export default function App() {
               className={`dota-tab ${panel === "rules" ? "is-active" : ""}`}
               onClick={() => setPanel("rules")}
             >
-              БАЗА ЗНАНЬ
+              <span className="tab-full">БАЗА ЗНАНЬ</span>
+              <span className="tab-short">ПРАВИЛА</span>
             </button>
           </nav>
         </div>
@@ -653,11 +677,7 @@ export default function App() {
               </ol>
 
               <div className="summary-actions">
-                <button
-                  type="button"
-                  className="play-dota-btn wide-btn"
-                  onClick={beginFreshGame}
-                >
+                <button type="button" className="play-dota-btn wide-btn" onClick={beginFreshGame}>
                   <Icon name="reset" />
                   <span>СПОЧАТКУ</span>
                   <kbd className="key-hint">Enter</kbd>
@@ -700,6 +720,9 @@ export default function App() {
                   maxLength={90}
                   spellCheck={false}
                   autoComplete="off"
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  enterKeyHint="send"
                 />
                 <button
                   type="submit"

@@ -1,4 +1,4 @@
-import { VERIFIED_QUESTIONS } from "./quizCatalog";
+import { VERIFIED_QUESTIONS } from "./quizCatalog.ts";
 
 export type AnswerEntry = {
   id: string;
@@ -237,7 +237,9 @@ export function resolveAnswer(input: string, question: Question): AnswerEntry | 
   );
 
   const variants = [
-    ...new Set([normalize(trimmed), normalize(strippedPrefix), normalize(strippedSuffix)].filter(Boolean)),
+    ...new Set(
+      [normalize(trimmed), normalize(strippedPrefix), normalize(strippedSuffix)].filter(Boolean),
+    ),
   ];
   if (!variants.length) return null;
   const phoneticVariants = [
@@ -268,7 +270,9 @@ export function resolveAnswer(input: string, question: Question): AnswerEntry | 
         .split(/[^a-z0-9а-яіїєґё]+/i)
         .map((w) => normalize(w))
         .filter((w) => w.length >= 4 && !STOP_WORDS.has(w));
-      if (words.some((w) => w === v || (v.endsWith("s") && w === v.slice(0, -1)) || `${w}s` === v)) {
+      if (
+        words.some((w) => w === v || (v.endsWith("s") && w === v.slice(0, -1)) || `${w}s` === v)
+      ) {
         tokenMatches.push(entry);
       }
     }

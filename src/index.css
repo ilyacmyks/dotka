@@ -149,25 +149,26 @@
 
 .dota-mine-app {
   position: fixed;
-  inset: 0;
+  top: var(--vv-top, 0px);
+  left: 0;
   width: 100vw;
-  height: 100svh;
+  height: var(--vvh, 100dvh);
   overflow: hidden;
 }
 
 .world-canvas {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  width: 100vw;
-  height: 100svh;
+  width: 100%;
+  height: 100%;
   display: block;
 }
 
 .hero-stage-fullscreen {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  width: 100vw;
-  height: 100svh;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 12;
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.75));
@@ -197,11 +198,12 @@
    AUTHENTIC DOTA 2 PANORAMA CLIENT TOP BAR
    ======================================================================= */
 .dota-topbar {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 54px;
+  min-height: calc(54px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
   z-index: 35;
   display: flex;
   align-items: stretch;
@@ -210,6 +212,10 @@
   border-bottom: 1px solid rgba(92, 108, 128, 0.34);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(12px);
+}
+
+.tab-short {
+  display: none;
 }
 
 .topbar-left {
@@ -435,8 +441,8 @@
    DOTA 2 MAIN MENU DASHBOARD (Hero fully visible in center!)
    ======================================================================= */
 .dota-dashboard {
-  position: fixed;
-  inset: 54px 0 0 0;
+  position: absolute;
+  inset: calc(54px + env(safe-area-inset-top, 0px)) 0 0 0;
   z-index: 20;
   pointer-events: none;
 }
@@ -684,8 +690,8 @@
    IN-GAME DOTA 2 HUD PANELS
    ======================================================================= */
 .hud-layer {
-  position: fixed;
-  inset: 54px 0 0 0;
+  position: absolute;
+  inset: calc(54px + env(safe-area-inset-top, 0px)) 0 0 0;
   z-index: 20;
   pointer-events: none;
 }
@@ -1232,7 +1238,9 @@
    ======================================================================= */
 .dota-dialog {
   width: min(490px, calc(100% - 24px));
-  max-height: calc(100svh - 32px);
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   margin: auto;
   padding: 0;
   border: 1px solid #526275;
@@ -1486,6 +1494,20 @@
   letter-spacing: 0.1em;
 }
 
+/* Tablet & Narrow Laptop Breakpoint */
+@media (max-width: 1024px) {
+  .dota-tab {
+    padding: 0 15px;
+    font-size: 12.5px;
+    letter-spacing: 0.11em;
+  }
+
+  .hero-spotlight {
+    max-width: 350px;
+    padding: 16px 18px;
+  }
+}
+
 @media (max-width: 900px) {
   .hud-depth-plaque {
     display: none;
@@ -1496,25 +1518,41 @@
     transform: translateX(-50%);
     top: 10px;
     width: min(520px, calc(100vw - 24px));
+    max-height: calc(100% - 148px);
   }
 
   .hero-spotlight {
     left: 14px;
     right: 14px;
-    top: 14px;
+    top: 10px;
     max-width: none;
-    padding: 14px 16px;
+    padding: 12px 15px;
+  }
+
+  .hero-spotlight h1 {
+    font-size: clamp(24px, 6vw, 34px);
+    margin-top: 4px;
   }
 
   .hero-lore {
-    font-size: 12.5px;
-    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.42;
+    margin-top: 6px;
+  }
+
+  .hero-abilities-row {
+    margin-top: 10px;
+  }
+
+  .ability-tile {
+    width: 36px;
+    height: 36px;
   }
 
   .play-dock-wrap {
     left: 14px;
     right: 14px;
-    bottom: 14px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
 
   .play-dock-frame {
@@ -1522,18 +1560,14 @@
   }
 }
 
+/* Smartphone Portrait & Compact Mobile Breakpoint */
 @media (max-width: 640px) {
   .dota-topbar {
-    height: 48px;
+    min-height: calc(46px + env(safe-area-inset-top, 0px));
   }
 
   .key-hint {
     display: none;
-  }
-
-  .dota-skip-dock-btn {
-    padding: 0 9px;
-    font-size: 11px;
   }
 
   .dota-volume-slider:not(.wide),
@@ -1551,17 +1585,36 @@
 
   .dota-dashboard,
   .hud-layer {
-    inset: 48px 0 0 0;
+    inset: calc(46px + env(safe-area-inset-top, 0px)) 0 0 0;
   }
 
   .dota-crest-btn {
-    width: 48px;
+    width: 44px;
+  }
+
+  .dota-crest-icon {
+    width: 24px;
+    height: 24px;
   }
 
   .dota-tab {
-    padding: 0 10px;
+    padding: 0 9px;
     font-size: 11px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .tab-full {
+    display: none;
+  }
+
+  .tab-short {
+    display: inline;
+  }
+
+  .topbar-right {
+    gap: 6px;
+    padding-right: 10px;
   }
 
   .dota-shard-counter {
@@ -1580,11 +1633,122 @@
     width: 100%;
   }
 
+  .prompt-card {
+    top: 6px;
+    width: calc(100vw - 16px);
+    padding: 9px 12px 10px;
+  }
+
+  .prompt-card h2 {
+    font-size: clamp(16px, 4.6vw, 19px);
+    line-height: 1.18;
+  }
+
+  .prompt-hint {
+    font-size: 11px;
+  }
+
+  .bottom-dock {
+    width: calc(100vw - 14px);
+    gap: 5px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .dota-input {
+    height: 42px;
+    padding: 0 10px;
+    font-size: 16px;
+  }
+
+  .play-dota-btn.compact {
+    width: auto;
+    min-height: 42px;
+    min-width: 108px;
+    padding: 6px 12px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .dota-inventory {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .slot-tag {
+    font-size: 9px;
+    padding: 0 3px;
+  }
+
   .summary-actions {
     grid-template-columns: 1fr;
   }
 
-  .dota-input {
-    font-size: 16px;
+  .summary-card {
+    width: calc(100vw - 16px);
+    padding: 12px 13px;
+    max-height: calc(100% - 120px);
   }
+
+  .clip-list {
+    grid-template-columns: 1fr;
+  }
+
+  .clip-card {
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 0;
+    gap: 10px;
+  }
+
+  .clip-thumb {
+    width: 110px;
+    flex: 0 0 110px;
+    margin-bottom: 0;
+  }
+
+  .dialog-body {
+    padding: 18px 16px;
+  }
+}
+
+/* Ultra-narrow phones (320px - 375px) */
+@media (max-width: 375px) {
+  .dota-tab {
+    padding: 0 6px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-lore,
+  .variants-count {
+    display: none;
+  }
+
+  .play-dota-btn.compact {
+    min-width: 94px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+}
+
+/* Short landscape phones & compact height screens */
+@media (max-height: 560px) {
+  .hero-lore,
+  .hero-abilities-row,
+  .prompt-hint,
+  .dota-inventory {
+    display: none;
+  }
+
+  .hero-spotlight {
+    top: 8px;
+    max-width: 310px;
+    padding: 10px 14px;
+  }
+}
+
+/* Mobile virtual keyboard open: maximize vertical space for prompt + Axe + input */
+.dota-mine-app.is-kbd-open .dota-inventory,
+.dota-mine-app.is-kbd-open .prompt-hint {
+  display: none;
 }
